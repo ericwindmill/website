@@ -44,7 +44,7 @@ class FlutterBenchPage extends StatelessComponent {
     // Parse on the server so malformed results fail the build,
     // then pass the validated raw JSON across to the client.
     final (:rawJson, :results) = context.decodeJsonObject(
-      'flutterbench.results_12_04_26_partial',
+      'flutterbench.results',
       (json) => (rawJson: json, results: BenchResults.fromJson(json)),
     );
     final snapshot = results.snapshot;

@@ -77,7 +77,7 @@ class BenchTable extends StatelessComponent {
                     '(Outcome = 1.0)',
               ),
               _buildHeader(
-                label: 'Average Result Score (%)',
+                label: 'Avg Result Score (%)',
                 column: SortColumn.avgScore,
                 isNum: true,
                 title:
@@ -172,7 +172,7 @@ class BenchTable extends StatelessComponent {
     final isSelected = sortColumn == column;
     final arrow = isSelected
         ? (sortAscending ? ' ▲' : ' ▼')
-        : ''; // TODO(ewindmill): Is this okay?
+        : '';
 
     return th(
       classes: isNum ? 'num' : '',
