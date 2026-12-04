@@ -69,7 +69,7 @@ class BenchTable extends StatelessComponent {
                     'Quality (${scoring.qualityPercent}%) (mean ± SD)',
               ),
               _buildHeader(
-                label: 'Pass^k (%)',
+                label: 'Pass^K (%)',
                 column: SortColumn.passRate,
                 isNum: true,
                 title:
@@ -77,7 +77,7 @@ class BenchTable extends StatelessComponent {
                     '(Outcome = 1.0)',
               ),
               _buildHeader(
-                label: 'Pass@5 Rate (%)',
+                label: 'Pass@K (%)',
                 column: SortColumn.passAtK,
                 isNum: true,
                 title:
@@ -153,6 +153,12 @@ class BenchTable extends StatelessComponent {
               ),
           ]),
         ]),
+      ]),
+      p(classes: 'bench-table-footnote', [
+        .text(
+          'K = ${snapshot.trialsPerTask} for this dataset: '
+          'each task runs ${snapshot.trialsPerTask} independent trials.',
+        ),
       ]),
     ]);
   }

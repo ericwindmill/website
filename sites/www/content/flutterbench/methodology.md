@@ -173,14 +173,14 @@ The leaderboard aggregates task-level trials into these metrics:
       <td>Average Result Score = (Sum of Task Result Scores ÷ Total Tasks) × 100 (± Standard Deviation)</td>
     </tr>
     <tr>
-      <td><strong>Pass^<em>k</em> (%)</strong></td>
+      <td><strong>Pass^K (%)</strong></td>
       <td><code>pass^K</code></td>
-      <td>Pass^<em>k</em> = (Tasks where every trial passed ÷ Total Tasks) × 100</td>
+      <td>Pass^K = (Tasks where every trial passed ÷ Total Tasks) × 100</td>
     </tr>
     <tr>
-      <td><strong>Pass@<em>K</em> Rate (%)</strong></td>
+      <td><strong>Pass@K (%)</strong></td>
       <td><code>pass@K</code></td>
-      <td>Pass@<em>K</em> = (Tasks where at least one trial passed ÷ Total Tasks) × 100</td>
+      <td>Pass@K = (Tasks where at least one trial passed ÷ Total Tasks) × 100</td>
     </tr>
   </tbody>
 </table>
@@ -188,8 +188,8 @@ The leaderboard aggregates task-level trials into these metrics:
 
 A trial passes when its Outcome is `1.0`, regardless of Quality.
 A passed trial can therefore have a Result Score below `1.0`.
-Pass^*k* and Pass@*K* depend on how many trials each task ran:
-fewer trials make Pass^*k* easier to reach and Pass@*K* harder.
+Pass^K and Pass@K depend on how many trials each task ran:
+fewer trials make Pass^K easier to reach and Pass@K harder.
 The leaderboard ranks models by Average Result Score by default.
 
 </StoryChapter>

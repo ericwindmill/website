@@ -2,7 +2,7 @@
     "schemaVersion": "1",
     "snapshot": {
         "id": "flutterbench-baseline-2026-12-04",
-        "label": "FlutterBench baseline (ungraded trials excluded)",
+        "label": "FlutterBench baseline",
         "generatedAt": "2026-12-04T12:36:55-08:00",
         "status": "partial",
         "trialsPerTask": 5,

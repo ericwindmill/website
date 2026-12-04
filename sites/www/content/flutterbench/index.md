@@ -16,11 +16,11 @@ description: >-
   computed as `Outcome (65%) + Quality (35%)`,
   shown with standard deviation (± SD).
   The leaderboard is sorted by this column by default.
-- **Pass^*k* (%)** Percentage of tasks where every trial passed.
+- **Pass^K (%)** Percentage of tasks where every trial passed.
   A trial passes when its Outcome is `1.0`, regardless of Quality,
   so a passed trial can have a Result Score below `1.0`.
-- **Pass@*K* Rate (%)** Percentage of tasks where at least one trial passed.
-  *K* is the number of trials a task ran, which can vary between tasks.
+- **Pass@K (%)** Percentage of tasks where at least one trial passed.
+  K is the number of trials per task (K = 5 for this dataset).
 - **Avg Tokens & Cost** Mean token consumption and USD cost per task run.
   Cost shows `—` when pricing isn't available for a model.
 

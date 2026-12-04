@@ -280,6 +280,14 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    .bench-table-footnote {
+      margin: 0;
+      padding: 10px 16px;
+      border-top: 1px solid var(--ui-border-color);
+      font-size: 13px;
+      color: var(--grey-6, #5f6368);
+    }
+
     table.bench-table {
       width: 100%;
       min-width: 820px;
