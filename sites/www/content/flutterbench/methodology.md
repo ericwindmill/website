@@ -168,14 +168,14 @@ The leaderboard aggregates task-level trials into these metrics:
 <table class="rollup-metrics-table">
   <tbody>
     <tr>
-      <td><strong>Average Score (%)</strong></td>
+      <td><strong>Average Result Score (%)</strong></td>
       <td><code>± SD</code></td>
-      <td>Average Score = (Sum of Task Result Scores ÷ Total Tasks) × 100 (± Standard Deviation)</td>
+      <td>Average Result Score = (Sum of Task Result Scores ÷ Total Tasks) × 100 (± Standard Deviation)</td>
     </tr>
     <tr>
-      <td><strong>Pass Rate (%)</strong></td>
+      <td><strong>Pass^<em>k</em> (%)</strong></td>
       <td><code>pass^K</code></td>
-      <td>Pass Rate = (Tasks where every trial passed ÷ Total Tasks) × 100</td>
+      <td>Pass^<em>k</em> = (Tasks where every trial passed ÷ Total Tasks) × 100</td>
     </tr>
     <tr>
       <td><strong>Pass@<em>K</em> Rate (%)</strong></td>
@@ -186,11 +186,11 @@ The leaderboard aggregates task-level trials into these metrics:
 </table>
 </div>
 
-A trial passes only when its Result Score is `1.0`,
-meaning both Outcome and Quality are perfect.
-Pass Rate and Pass@*K* depend on how many trials each task ran:
-fewer trials make Pass Rate easier to reach and Pass@*K* harder.
-The leaderboard ranks models by Average Score by default.
+A trial passes when its Outcome is `1.0`, regardless of Quality.
+A passed trial can therefore have a Result Score below `1.0`.
+Pass^*k* and Pass@*K* depend on how many trials each task ran:
+fewer trials make Pass^*k* easier to reach and Pass@*K* harder.
+The leaderboard ranks models by Average Result Score by default.
 
 </StoryChapter>
 

@@ -180,6 +180,7 @@ class BenchModelRun {
     required this.modelId,
     required this.model,
     required this.modelProvider,
+    this.reasoningEffort,
     required this.variant,
     required this.startedAt,
     required this.completedAt,
@@ -195,6 +196,7 @@ class BenchModelRun {
       modelId: json['modelId'] as String,
       model: json['model'] as String,
       modelProvider: json['modelProvider'] as String,
+      reasoningEffort: json['reasoningEffort'] as String?,
       variant: BenchVariant.fromString(json['variant'] as String),
       startedAt: _dateTimeOrNull(json['startedAt']),
       completedAt: _dateTimeOrNull(json['completedAt']),
@@ -208,6 +210,11 @@ class BenchModelRun {
   final String modelId;
   final String model;
   final String modelProvider;
+
+  /// The reasoning effort the model ran with, such as `high` or `max`,
+  /// or `null` if the results file doesn't record it.
+  final String? reasoningEffort;
+
   final BenchVariant variant;
 
   /// When the run started, or `null` if it hasn't run yet.
@@ -225,8 +232,17 @@ class BenchModelRun {
   /// that's on the roster but hasn't been evaluated yet.
   bool get hasResults => tasks.isNotEmpty;
 
-  /// A key that identifies the agent and model pairing across variants.
-  String get pairingKey => '$agentId/$modelId';
+  /// A key that identifies the agent, model, and reasoning effort
+  /// pairing across variants.
+  ///
+  /// Two runs can share a [modelId] and differ only in [reasoningEffort].
+  String get pairingKey => '$agentId/$modelId/${reasoningEffort ?? ''}';
+
+  /// The model name with its reasoning effort,
+  /// such as `GPT-6 Luna (max reasoning)`.
+  String get modelLabel => reasoningEffort == null
+      ? model
+      : '$model ($reasoningEffort reasoning)';
 }
 
 /// Pre-aggregated metrics for a [BenchModelRun].
@@ -393,7 +409,6 @@ class BenchTrial {
     required this.tokens,
     required this.cost,
     required this.status,
-    required this.durationSeconds,
   });
 
   factory BenchTrial.fromJson(Map<String, Object?> json) => BenchTrial(
@@ -403,7 +418,6 @@ class BenchTrial {
     tokens: (json['tokens'] as num).toInt(),
     cost: _doubleOrNull(json['cost']),
     status: TrialStatus.fromString(json['status'] as String),
-    durationSeconds: _double(json['durationSeconds']),
   );
 
   final int trialIndex;
@@ -416,8 +430,13 @@ class BenchTrial {
 
   final int tokens;
   final double? cost;
+
+  /// The trial's status.
+  ///
+  /// A trial is [TrialStatus.passed] when its [outcome] is `1.0`,
+  /// regardless of [quality], so a passed trial can have
+  /// a result score below `1.0`.
   final TrialStatus status;
-  final double durationSeconds;
 }
 
 /// The baseline and enhanced runs for a single agent and model pairing.
@@ -468,7 +487,7 @@ class BenchComparisonEntry {
     final primary = (enhancedRun ?? baselineRun)!;
     return BenchComparisonEntry(
       agent: primary.agent,
-      model: primary.model,
+      model: primary.modelLabel,
       baselineRun: baselineRun,
       enhancedRun: enhancedRun,
     );

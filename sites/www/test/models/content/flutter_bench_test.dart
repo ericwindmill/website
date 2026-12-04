@@ -99,7 +99,6 @@ void main() {
             tokens: 0,
             cost: null,
             status: i < passed ? TrialStatus.passed : TrialStatus.failed,
-            durationSeconds: 0,
           ),
       ],
     );

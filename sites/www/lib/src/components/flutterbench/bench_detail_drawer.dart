@@ -204,7 +204,7 @@ class BenchDetailDrawer extends StatelessComponent {
   Component _buildSummaryCards(BenchRunMetrics? metrics) {
     return div(classes: 'metric-cards-grid', [
       _buildSummaryCard(
-        label: 'Avg Score',
+        label: 'Average Result Score',
         value: formatScoreWithSd(metrics?.avgScore, metrics?.scoreSd),
       ),
       _buildSummaryCard(
@@ -299,7 +299,10 @@ class _TaskBreakdownTableState extends State<_TaskBreakdownTable> {
             th(classes: 'num', [.text('Quality')]),
             th(
               classes: 'num',
-              attributes: {'title': 'Trials passed out of trials run'},
+              attributes: {
+                'title':
+                    'Trials passed (Outcome = 1.0) out of trials run',
+              },
               [.text('Trials Passed')],
             ),
             th(classes: 'num', [.text('Avg Tokens')]),

@@ -8,6 +8,7 @@ import 'package:jaspr/jaspr.dart';
 import '../components/flutterbench/bench_tabbar.dart';
 import '../components/flutterbench/flutterbench_interactive.dart';
 import '../models/content/flutter_bench.dart';
+import '../utils/asset_utils.dart';
 import '../utils/data_utils.dart';
 
 /// Server-side page component for `/flutterbench`.
@@ -43,34 +44,51 @@ class FlutterBenchPage extends StatelessComponent {
     // Parse on the server so malformed results fail the build,
     // then pass the validated raw JSON across to the client.
     final (:rawJson, :results) = context.decodeJsonObject(
-      'flutterbench.results',
+      'flutterbench.results_12_04_26_partial',
       (json) => (rawJson: json, results: BenchResults.fromJson(json)),
     );
     final snapshot = results.snapshot;
     final environment = snapshot.environment;
 
-    return main_(classes: 'flutterbench-page', [
-      div(classes: 'container', [
-        // Page Title & Subtitle
-        div(classes: 'bench-header', [
-          const h1(classes: 'bench-title', [.text('Flutter Bench')]),
-          const p(classes: 'bench-subtitle', [
-            .text(
-              'Flutter Bench measures how effectively AI coding '
-              'agents and models build Flutter and Dart apps.',
-            ),
+    return main_(classes: 'flutterbench-page has-hero', [
+      // Hero: title, subtitle, and snapshot details beside the illustration.
+      section(classes: 'bench-hero', [
+        div(classes: 'container bench-hero-inner', [
+          div(classes: 'bench-header', [
+            const h1(classes: 'bench-title', [.text('Flutter Bench')]),
+            const p(classes: 'bench-subtitle', [
+              .text(
+                'Flutter Bench measures how effectively AI coding '
+                'agents and models build Flutter and Dart apps.',
+              ),
+            ]),
+            p(classes: 'bench-snapshot-meta', [
+              .text(
+                '${snapshot.label} results · '
+                'Flutter ${environment.flutterVersion} · '
+                'Dart ${environment.dartVersion}',
+              ),
+            ]),
           ]),
-          p(classes: 'bench-snapshot-meta', [
-            .text(
-              '${snapshot.label} results · '
-              'Flutter ${environment.flutterVersion} · '
-              'Dart ${environment.dartVersion}',
-            ),
-          ]),
+          img(
+            classes: 'bench-hero-art',
+            src: context.asset('images/background_image.png'),
+            attributes: {
+              'srcset':
+                  '${context.asset('images/background_image.png')} 1x, '
+                  '${context.asset('images/background_image2x.png')} 2x',
+            },
+            // Decorative, so screen readers skip it.
+            alt: '',
+            width: 1440,
+            height: 612,
+          ),
         ]),
+      ]),
 
-        // Sub-navigation tabs: Leaderboard · Methodology · Archive
-        const BenchSubnav(activePage: 'leaderboard'),
+      // Sub-navigation tabs: Leaderboard · Methodology · Dataset
+      const div(classes: 'container', [
+        BenchSubnav(activePage: 'leaderboard'),
       ]),
 
       // Client-hydrated interactive leaderboard

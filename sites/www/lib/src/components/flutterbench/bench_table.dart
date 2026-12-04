@@ -61,7 +61,7 @@ class BenchTable extends StatelessComponent {
                 isNum: false,
               ),
               _buildHeader(
-                label: 'Avg Score (%)',
+                label: 'Average Result Score (%)',
                 column: SortColumn.avgScore,
                 isNum: true,
                 title:
@@ -69,16 +69,20 @@ class BenchTable extends StatelessComponent {
                     'Quality (${scoring.qualityPercent}%) (mean ± SD)',
               ),
               _buildHeader(
-                label: 'Pass Rate (%)',
+                label: 'Pass^k (%)',
                 column: SortColumn.passRate,
                 isNum: true,
-                title: 'Percentage of tasks where every trial passed',
+                title:
+                    'Percentage of tasks where every trial passed '
+                    '(Outcome = 1.0)',
               ),
               _buildHeader(
                 label: 'Pass@5 Rate (%)',
                 column: SortColumn.passAtK,
                 isNum: true,
-                title: 'Percentage of tasks where at least one trial passed',
+                title:
+                    'Percentage of tasks where at least one trial passed '
+                    '(Outcome = 1.0)',
               ),
               _buildHeader(
                 label: 'Avg Tokens',
