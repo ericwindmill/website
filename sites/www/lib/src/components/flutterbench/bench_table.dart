@@ -61,14 +61,6 @@ class BenchTable extends StatelessComponent {
                 isNum: false,
               ),
               _buildHeader(
-                label: 'Average Result Score (%)',
-                column: SortColumn.avgScore,
-                isNum: true,
-                title:
-                    'Mean Result Score: Outcome (${scoring.outcomePercent}%) + '
-                    'Quality (${scoring.qualityPercent}%) (mean ± SD)',
-              ),
-              _buildHeader(
                 label: 'Pass^K (%)',
                 column: SortColumn.passRate,
                 isNum: true,
@@ -83,6 +75,14 @@ class BenchTable extends StatelessComponent {
                 title:
                     'Percentage of tasks where at least one trial passed '
                     '(Outcome = 1.0)',
+              ),
+              _buildHeader(
+                label: 'Average Result Score (%)',
+                column: SortColumn.avgScore,
+                isNum: true,
+                title:
+                    'Mean Result Score: Outcome (${scoring.outcomePercent}%) + '
+                    'Quality (${scoring.qualityPercent}%) (mean ± SD)',
               ),
               _buildHeader(
                 label: 'Avg Tokens',
@@ -110,15 +110,7 @@ class BenchTable extends StatelessComponent {
                     span(classes: 'model-name', [.text(entry.model)]),
                   ]),
 
-                  // Avg Score
-                  td(classes: 'num', [
-                    _buildMetricCell(
-                      entry,
-                      (m) => formatScoreWithSd(m?.avgScore, m?.scoreSd),
-                    ),
-                  ]),
-
-                  // Pass Rate
+                  // Pass^K
                   td(classes: 'num', [
                     _buildMetricCell(
                       entry,
@@ -126,11 +118,19 @@ class BenchTable extends StatelessComponent {
                     ),
                   ]),
 
-                  // Pass@K Rate
+                  // Pass@K
                   td(classes: 'num', [
                     _buildMetricCell(
                       entry,
                       (m) => formatPercent(m?.passAtKRate),
+                    ),
+                  ]),
+
+                  // Average Result Score
+                  td(classes: 'num', [
+                    _buildMetricCell(
+                      entry,
+                      (m) => formatScoreWithSd(m?.avgScore, m?.scoreSd),
                     ),
                   ]),
 
