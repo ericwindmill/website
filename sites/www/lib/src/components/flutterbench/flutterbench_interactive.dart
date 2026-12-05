@@ -191,8 +191,8 @@ class _FlutterBenchInteractiveState extends State<FlutterBenchInteractive> {
         SortColumn.passAt1 => metrics?.passAt1Rate,
         SortColumn.passRate => metrics?.passRate,
         SortColumn.passAtK => metrics?.passAtKRate,
-        SortColumn.tokens => metrics?.avgTokens,
-        SortColumn.cost => metrics?.avgCost,
+        SortColumn.tokens => metrics?.totalTokens,
+        SortColumn.cost => metrics?.totalCost,
       };
     }
 

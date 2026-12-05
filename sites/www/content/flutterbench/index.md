@@ -20,9 +20,11 @@ description: >-
   A trial passes when its Outcome is `1.0`, regardless of Quality,
   so a passed trial can have a Result Score below `1.0`.
 - **Pass@K (%)** Percentage of tasks where at least one trial passed.
-  K is the number of trials per task (K = 5 for this dataset).
-- **Avg Tokens & Cost** Mean token consumption and USD cost per task run.
-  Cost shows `—` when pricing isn't available for a model.
+- **Avg Tokens** Average token usage to run the full benchmark once,
+  calculated as the sum of each task's mean tokens across its trials.
+- **Avg Cost** Average USD cost to run the full benchmark once,
+  calculated as the sum of each task's mean cost across its trials.
+  Shows `—` when pricing isn't available for a model.
 
 </div>
 

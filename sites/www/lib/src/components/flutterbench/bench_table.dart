@@ -4,6 +4,7 @@
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:site_shared/components/common/material_icon.dart';
 
 import '../../models/content/flutter_bench.dart';
 import '../../utils/bench_format.dart';
@@ -59,42 +60,51 @@ class BenchTable extends StatelessComponent {
                 label: 'Agent / Model',
                 column: SortColumn.agentModel,
                 isNum: false,
+                tooltip:
+                    'The coding agent and model evaluated. '
+                    'The value in parentheses is the reasoning effort level.',
               ),
               _buildHeader(
                 label: 'Pass^K (%)',
                 column: SortColumn.passRate,
                 isNum: true,
-                title:
+                tooltip:
                     'Percentage of tasks where every trial passed '
-                    '(Outcome = 1.0)',
+                    '(Outcome = 1.0). Measures consistency.',
               ),
               _buildHeader(
                 label: 'Pass@K (%)',
                 column: SortColumn.passAtK,
                 isNum: true,
-                title:
+                tooltip:
                     'Percentage of tasks where at least one trial passed '
-                    '(Outcome = 1.0)',
+                    '(Outcome = 1.0).',
               ),
               _buildHeader(
                 label: 'Avg Result Score (%)',
                 column: SortColumn.avgScore,
                 isNum: true,
-                title:
-                    'Mean Result Score: Outcome (${scoring.outcomePercent}%) + '
-                    'Quality (${scoring.qualityPercent}%) (mean ± SD)',
+                tooltip:
+                    'Mean Result Score across tasks: '
+                    'Outcome (${scoring.outcomePercent}%) + '
+                    'Quality (${scoring.qualityPercent}%), '
+                    'shown with standard deviation (± SD).',
               ),
               _buildHeader(
                 label: 'Avg Tokens',
                 column: SortColumn.tokens,
                 isNum: true,
-                title: 'Mean token usage per task run',
+                tooltip:
+                    'Average token usage to run the full benchmark once: '
+                    "the sum of each task's mean tokens across trials.",
               ),
               _buildHeader(
                 label: 'Avg Cost',
                 column: SortColumn.cost,
                 isNum: true,
-                title: 'Mean cost in USD per task run',
+                tooltip:
+                    'Average cost in USD to run the full benchmark once: '
+                    "the sum of each task's mean cost across trials.",
               ),
             ]),
           ]),
@@ -138,7 +148,7 @@ class BenchTable extends StatelessComponent {
                   td(classes: 'num', [
                     _buildMetricCell(
                       entry,
-                      (m) => formatTokens(m?.avgTokens),
+                      (m) => formatTokens(m?.totalTokens),
                     ),
                   ]),
 
@@ -146,7 +156,7 @@ class BenchTable extends StatelessComponent {
                   td(classes: 'num', [
                     _buildMetricCell(
                       entry,
-                      (m) => formatCost(m?.avgCost),
+                      (m) => formatCost(m?.totalCost),
                     ),
                   ]),
                 ],
@@ -163,24 +173,42 @@ class BenchTable extends StatelessComponent {
     ]);
   }
 
+  /// Builds a sortable column header with a [tooltip]
+  /// that appears on hover or when its info icon has keyboard focus.
   Component _buildHeader({
     required String label,
     required SortColumn column,
     required bool isNum,
-    String? title,
+    required String tooltip,
   }) {
     final isSelected = sortColumn == column;
     final arrow = isSelected
         ? (sortAscending ? ' ▲' : ' ▼')
         : '';
+    final tooltipId = 'bench-th-tooltip-${column.name}';
 
     return th(
       classes: isNum ? 'num' : '',
-      attributes: title != null ? {'title': title} : null,
       events: events(onClick: () => onSort(column)),
       [
         .text(label),
+        span(
+          classes: 'bench-th-info',
+          attributes: {
+            'tabindex': '0',
+            'role': 'img',
+            'aria-label': 'About $label',
+            'aria-describedby': tooltipId,
+          },
+          const [MaterialIcon('info', size: '16px')],
+        ),
         if (isSelected) span(classes: 'sort-indicator', [.text(arrow)]),
+        span(
+          id: tooltipId,
+          classes: 'bench-th-tooltip',
+          attributes: const {'role': 'tooltip'},
+          [.text(tooltip)],
+        ),
       ],
     );
   }

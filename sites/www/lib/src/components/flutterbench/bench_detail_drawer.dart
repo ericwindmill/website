@@ -213,11 +213,11 @@ class BenchDetailDrawer extends StatelessComponent {
       ),
       _buildSummaryCard(
         label: 'Avg Tokens',
-        value: formatTokens(metrics?.avgTokens),
+        value: formatTokens(metrics?.totalTokens),
       ),
       _buildSummaryCard(
         label: 'Avg Cost',
-        value: formatCost(metrics?.avgCost),
+        value: formatCost(metrics?.totalCost),
       ),
     ]);
   }

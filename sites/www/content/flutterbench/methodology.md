@@ -182,6 +182,16 @@ The leaderboard aggregates task-level trials into these metrics:
       <td><code>pass@K</code></td>
       <td>Pass@K = (Tasks where at least one trial passed ÷ Total Tasks) × 100</td>
     </tr>
+    <tr>
+      <td><strong>Avg Tokens</strong></td>
+      <td><code>tokens</code></td>
+      <td>Avg Tokens = Sum of each task's mean tokens across its trials (the tokens to run the full benchmark once)</td>
+    </tr>
+    <tr>
+      <td><strong>Avg Cost</strong></td>
+      <td><code>USD</code></td>
+      <td>Avg Cost = Sum of each task's mean cost across its trials (the cost to run the full benchmark once)</td>
+    </tr>
   </tbody>
 </table>
 </div>
