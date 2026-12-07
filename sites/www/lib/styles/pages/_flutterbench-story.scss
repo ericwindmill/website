@@ -91,9 +91,88 @@ $chapter-colors: (#0468d7, #0b695e, #796ceb, #0369a1, #92400e);
 // Nested under the same selector as the base prose styles in
 // _flutterbench.scss so these rules take precedence.
 body.flutterbench-methodology section.content {
-  ul {
-    // Overwrite the global style that turns off list-style.
+  ul:not(.file-tree ul) {
+    // Overwrite the global style that turns off list-style,
+    // without adding bullets inside <FileTree>.
     list-style: disc !important;
+  }
+
+  // Horizontal in-page jump bar rendered by <ChapterNav />.
+  .chapter-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: var(--spacer-sm);
+    background: var(--grey-1);
+    border: 1px solid var(--ui-border-color);
+    border-radius: var(--ui-border-radius-sm);
+
+    .chapter-nav-label {
+      @include bench.label;
+    }
+
+    .chapter-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chapter-nav-link {
+      --chapter-accent: #{list.nth($chapter-colors, 1)};
+      --chapter-accent-rgb: #{_rgb-channels(list.nth($chapter-colors, 1))};
+
+      @for $i from 0 through 20 {
+        $curr: list.nth(
+          $chapter-colors,
+          ($i % list.length($chapter-colors)) + 1
+        );
+
+        &[data-chapter='#{_pad-chapter-number($i)}'] {
+          --chapter-accent: #{$curr};
+          --chapter-accent-rgb: #{_rgb-channels($curr)};
+        }
+      }
+
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      background: #ffffff;
+      border: 1px solid var(--ui-border-color);
+      border-radius: var(--ui-border-radius-sm);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: var(--font-weight-bold);
+      color: bench.$heading-color;
+      text-decoration: none;
+      transition:
+        border-color bench.$transition,
+        box-shadow bench.$transition,
+        color bench.$transition;
+
+      .chapter-nav-num {
+        font-family: var(--font-code);
+        font-size: 11px;
+        font-weight: var(--font-weight-bold);
+        padding: 2px 6px;
+        border-radius: 6px;
+        background: rgba(var(--chapter-accent-rgb), $tint-bg);
+        color: var(--chapter-accent);
+      }
+
+      &:hover {
+        border-color: rgba(var(--chapter-accent-rgb), 0.45);
+        color: var(--chapter-accent);
+        text-decoration: none;
+        box-shadow: bench.$light-card-shadow;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--chapter-accent);
+        outline-offset: 2px;
+      }
+    }
   }
 
   .story-chapter {
@@ -205,6 +284,69 @@ body.flutterbench-methodology section.content {
         margin-block: 4px 16px;
       }
 
+      > aside.alert {
+        width: 100%;
+        max-width: $prose-max-width;
+        margin-block: 4px 12px;
+        padding: 14px 18px;
+        border-radius: 0 var(--ui-border-radius-sm) var(--ui-border-radius-sm) 0;
+
+        .alert-header {
+          font-size: 15px;
+          font-weight: var(--font-weight-bold);
+        }
+
+        .alert-content p {
+          margin-bottom: 0;
+          font-size: 14px;
+          line-height: 1.6;
+        }
+      }
+
+      // Reset methodology prose list rules inside <FileTree>.
+      > .file-tree {
+        width: 100%;
+        max-width: $prose-max-width;
+        margin-block: 4px 16px;
+        border-color: var(--ui-border-color);
+        border-radius: var(--ui-border-radius-sm);
+        background: var(--grey-1);
+
+        ul {
+          list-style: none !important;
+          margin: 0 0 0 0.5rem;
+          padding-left: 0.125rem;
+        }
+
+        > ul {
+          margin: 0;
+          padding: 0;
+        }
+
+        li {
+          margin-bottom: 0.125rem;
+          font-size: 13px;
+          line-height: 1.5;
+        }
+
+        .tree-entry {
+          flex-wrap: wrap;
+          row-gap: 2px;
+        }
+
+        .tree-entry-name {
+          font-weight: var(--font-weight-bold);
+          color: bench.$heading-color;
+        }
+
+        .comment {
+          color: bench.$text-color;
+          font-family: var(--font-body);
+          font-style: normal;
+          font-size: 13px;
+        }
+      }
+
       > h3 {
         font-size: var(--font-size-heading-4);
         font-weight: var(--font-weight-bold);
@@ -260,9 +402,11 @@ body.flutterbench-methodology section.content {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.flutterbench-methodology section.content .story-chapter {
-    &,
-    .heading-link {
+  body.flutterbench-methodology section.content {
+    .chapter-nav .chapter-nav-link,
+    .story-chapter,
+    .story-chapter .heading-link,
+    .methodology-cta-card .cta-links a {
       transition: none;
     }
   }
@@ -298,6 +442,35 @@ body.flutterbench-methodology section.content .chapter-content {
     width: 100%;
     margin-block: 4px 16px;
     overflow: hidden;
+
+    .score-weight-bar {
+      display: flex;
+      width: 100%;
+      border-bottom: 1px solid var(--ui-border-color);
+
+      .weight-segment {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        font-family: var(--font-ui);
+        font-size: 12px;
+        font-weight: var(--font-weight-bold);
+        letter-spacing: bench.$label-letter-spacing;
+        text-transform: uppercase;
+        white-space: nowrap;
+
+        & + .weight-segment {
+          border-left: 2px solid #ffffff;
+        }
+
+        @each $category in map.keys(bench.$category-colors) {
+          &.#{$category} {
+            @include bench.category-tint($category);
+          }
+        }
+      }
+    }
 
     .dimension-card {
       --dimension-accent: #{bench.$link-color};
@@ -494,6 +667,450 @@ body.flutterbench-methodology section.content .chapter-content {
 
     td:nth-child(3) {
       width: var(--rollup-col-body-width);
+    }
+  }
+
+  // Launch task spectrum visualization (<TaskSpectrum />).
+  .task-spectrum-card {
+    @include bench.card-surface($shadow: true);
+    width: 100%;
+    margin-block: 4px 16px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .spectrum-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacer-sm);
+
+      h4 {
+        @include bench.card-title;
+        margin: 0;
+      }
+
+      .spectrum-total-pill {
+        @include bench.pill;
+        background: var(--grey-2);
+        color: bench.$heading-color;
+        font-family: var(--font-code);
+      }
+    }
+
+    .spectrum-axis-labels {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      @include bench.label;
+
+      .spectrum-axis-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, #0369a1 0%, #92400e 100%);
+        opacity: 0.35;
+      }
+    }
+
+    .spectrum-bar {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+
+      .spectrum-segment {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-family: var(--font-ui);
+
+        .segment-count {
+          font-family: var(--font-code);
+          font-size: 16px;
+          font-weight: var(--font-weight-bolder);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .segment-label {
+          font-size: 13px;
+          font-weight: var(--font-weight-bold);
+          white-space: nowrap;
+        }
+
+        &.targeted {
+          background: #e0f2fe;
+          border: 1px solid #bae6fd;
+          color: #0369a1;
+        }
+
+        &.end-to-end {
+          background: #fef3c7;
+          border: 1px solid #fde68a;
+          color: #92400e;
+        }
+      }
+
+      @media (max-width: 560px) {
+        flex-direction: column;
+      }
+    }
+
+    .spectrum-groups {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--ui-border-color);
+
+      @media (max-width: 720px) {
+        grid-template-columns: 1fr;
+      }
+
+      .spectrum-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .group-heading {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-family: var(--font-ui);
+          font-size: 13px;
+          font-weight: var(--font-weight-bold);
+          color: bench.$heading-color;
+
+          .group-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+          }
+        }
+
+        &.targeted .group-dot {
+          background: #0369a1;
+        }
+
+        &.end-to-end .group-dot {
+          background: #92400e;
+        }
+
+        .task-chip-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .task-chip {
+          display: inline-block;
+          padding: 3px 9px;
+          border-radius: 6px;
+          font-size: 12px;
+          line-height: 1.4;
+          border: 1px solid var(--ui-border-color);
+          background: var(--grey-1);
+          color: bench.$text-color;
+        }
+
+        &.end-to-end .task-chip {
+          background: #fffbeb;
+          border-color: #fde68a;
+          color: #92400e;
+          font-weight: var(--font-weight-bold);
+        }
+      }
+    }
+  }
+
+  // Human audit classification 2x2 grid (<AuditGrid> + <AuditOutcome>).
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-block: 4px 16px;
+
+    @media (max-width: 680px) {
+      grid-template-columns: 1fr;
+    }
+
+    .audit-outcome {
+      --audit-fg: #{bench.$link-color};
+      --audit-bg: var(--blue-1);
+
+      @include bench.card-surface;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px 16px calc(18px + #{$accent-bar-width});
+      box-shadow: bench.$light-card-shadow;
+      overflow: hidden;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: $accent-bar-width;
+        background-color: var(--audit-fg);
+      }
+
+      &.pass {
+        --audit-fg: #0b695e;
+        --audit-bg: var(--green-2);
+      }
+
+      &.fail {
+        --audit-fg: var(--blue-8);
+        --audit-bg: var(--blue-2);
+      }
+
+      &.false-positive {
+        --audit-fg: var(--red);
+        --audit-bg: #fee2e2;
+      }
+
+      &.false-negative {
+        --audit-fg: #92400e;
+        --audit-bg: #fef3c7;
+      }
+
+      .audit-outcome-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+
+        .audit-icon-wrap {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 30px;
+          height: 30px;
+          border-radius: 6px;
+          background: var(--audit-bg);
+          color: var(--audit-fg);
+          flex-shrink: 0;
+        }
+
+        h4 {
+          @include bench.card-title;
+          margin: 0;
+          flex: 1 1 auto;
+        }
+
+        .audit-badge {
+          @include bench.pill;
+          background: var(--audit-bg);
+          color: var(--audit-fg);
+          white-space: nowrap;
+        }
+      }
+
+      .card-body {
+        @include _card-body-text;
+      }
+    }
+  }
+
+  // Continuous vertical Result Score spectrum (<ResultScale> + <ScaleBand>).
+  .result-scale-card {
+    @include bench.card-surface($shadow: true);
+    position: relative;
+    width: 100%;
+    margin-block: 4px 16px;
+    overflow: hidden;
+
+    // Continuous gradient rail centered behind the score column.
+    &::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: 56px;
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(
+        180deg,
+        #0b695e 0%,
+        #0468d7 30%,
+        #d97706 62%,
+        #dc2626 100%
+      );
+      opacity: 0.45;
+    }
+
+    .scale-band {
+      --band-color: #{bench.$link-color};
+      --band-bg: var(--blue-1);
+
+      position: relative;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px 16px 12px;
+
+      & + .scale-band {
+        border-top: 1px solid var(--ui-border-color);
+      }
+
+      &.perfect {
+        --band-color: #0b695e;
+        --band-bg: var(--green-2);
+      }
+
+      &.minor {
+        --band-color: var(--blue-7);
+        --band-bg: var(--blue-2);
+      }
+
+      &.partial {
+        --band-color: #92400e;
+        --band-bg: #fef3c7;
+      }
+
+      &.poor {
+        --band-color: #c2410c;
+        --band-bg: #ffedd5;
+      }
+
+      &.failure {
+        --band-color: var(--red);
+        --band-bg: #fee2e2;
+      }
+
+      .scale-score-col {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        .scale-score-pill {
+          display: inline-block;
+          padding: 4px 10px;
+          border-radius: 12px;
+          background: var(--band-bg);
+          border: 1px solid var(--band-color);
+          font-family: var(--font-code);
+          font-size: 13px;
+          font-weight: var(--font-weight-bolder);
+          font-variant-numeric: tabular-nums;
+          color: var(--band-color);
+        }
+
+        .scale-score-dot {
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #ffffff;
+          border: 3px solid var(--band-color);
+        }
+      }
+
+      .scale-band-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        h4 {
+          @include bench.card-title;
+          margin: 0;
+          color: var(--band-color);
+        }
+
+        .card-body {
+          @include _card-body-text;
+          max-width: $prose-max-width;
+        }
+      }
+
+      @media (max-width: 560px) {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 10px;
+        padding: 14px 16px 14px 8px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      &::before {
+        left: 38px;
+      }
+    }
+  }
+
+  // Closing CTA card at the end of the methodology page.
+  .methodology-cta-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 20px 24px;
+    background: var(--grey-1);
+    border: 1px solid var(--ui-border-color);
+    border-radius: var(--ui-border-radius-sm);
+
+    p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.5;
+      color: bench.$heading-color;
+      font-weight: var(--font-weight-bold);
+    }
+
+    .cta-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: var(--ui-border-radius-sm);
+        font-family: var(--font-ui);
+        font-size: 14px;
+        font-weight: var(--font-weight-bold);
+        text-decoration: none;
+        transition:
+          background-color bench.$transition,
+          border-color bench.$transition,
+          color bench.$transition;
+
+        &.cta-primary {
+          background: bench.$link-color;
+          color: #ffffff;
+
+          &:hover {
+            background: bench.$link-hover-color;
+            color: #ffffff;
+            text-decoration: none;
+          }
+        }
+
+        &.cta-secondary {
+          background: #ffffff;
+          border: 1px solid var(--ui-border-color);
+          color: bench.$heading-color;
+
+          &:hover {
+            border-color: bench.$link-color;
+            color: bench.$link-color;
+            text-decoration: none;
+          }
+        }
+      }
     }
   }
 }

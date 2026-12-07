@@ -22,6 +22,7 @@ import 'src/components/flutterbench/evaluation_matrix.dart';
 import 'src/components/flutterbench/flutterbench_header.dart';
 import 'src/components/flutterbench/methodology_cards.dart';
 import 'src/components/flutterbench/story_chapter.dart';
+import 'src/components/flutterbench/task_spectrum.dart';
 import 'src/extensions/same_page_link_extension.dart';
 import 'src/layouts/blog_layout.dart';
 import 'src/layouts/consultants_tos_layout.dart';
@@ -103,6 +104,7 @@ void main() {
         ],
         extensions: [
           ShowcaseStoryExtension(),
+          const StoryChapterTocExtension(),
           const HeaderIdDeduplicationExtension(),
           const TableOfContentsExtension(),
           const TableWrapperExtension(),
@@ -144,7 +146,9 @@ void main() {
             'FlutterBenchHeader',
             FlutterBenchHeader.fromAttrs,
           ),
+          defineComponent('ChapterNav', const ChapterNav()),
           defineComponentWithChild('StoryChapter', StoryChapter.fromAttrs),
+          defineComponent('TaskSpectrum', const TaskSpectrum()),
           defineComponentWithChild(
             'ScoreDimensions',
             ScoreDimensions.fromAttrs,
@@ -152,6 +156,10 @@ void main() {
           defineComponentWithChild('DimensionCard', DimensionCard.fromAttrs),
           defineComponentWithChild('RollupMetrics', RollupMetrics.fromAttrs),
           defineComponentWithChild('RollupCard', RollupCard.fromAttrs),
+          defineComponentWithChild('AuditGrid', AuditGrid.fromAttrs),
+          defineComponentWithChild('AuditOutcome', AuditOutcome.fromAttrs),
+          defineComponentWithChild('ResultScale', ResultScale.fromAttrs),
+          defineComponentWithChild('ScaleBand', ScaleBand.fromAttrs),
           defineComponent('EvaluationMatrix', const EvaluationMatrix()),
           defineComponentWithAttrs('DatasetTable', DatasetTable.fromAttrs),
           defineComponentWithAttrs('Image', Image.fromAttrs),

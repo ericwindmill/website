@@ -1,10 +1,10 @@
 {
     "schemaVersion": "1",
     "snapshot": {
-        "id": "flutterbench-baseline-2026-12-04",
+        "id": "flutterbench-baseline-2026-12-07",
         "label": "FlutterBench baseline (ungraded trials excluded)",
-        "generatedAt": "2026-12-04T14:49:53-08:00",
-        "status": "partial",
+        "generatedAt": "2026-12-07T09:26:12-08:00",
+        "status": "complete",
         "trialsPerTask": 5,
         "scoring": {
             "outcomeWeight": 0.65,
@@ -11717,19 +11717,19 @@
             "reasoningEffort": "high",
             "variant": "baseline",
             "startedAt": "2026-12-04T08:16:47-08:00",
-            "completedAt": "2026-12-04T12:25:18-08:00",
+            "completedAt": "2026-12-04T18:19:34-08:00",
             "metrics": {
                 "totalTasks": 14,
                 "passedTaskCount": 5,
                 "passAtKTaskCount": 7,
                 "passRate": 0.3571,
                 "passAtKRate": 0.5,
-                "avgScore": 0.8979,
-                "scoreSd": 0.1553,
+                "avgScore": 0.8996,
+                "scoreSd": 0.1498,
                 "avgOutcome": 0.9187,
-                "avgQuality": 0.8593,
-                "avgTokens": 3616072.0714,
-                "avgCost": 2.0609
+                "avgQuality": 0.8641,
+                "avgTokens": 3523491.6571,
+                "avgCost": 2.0735
             },
             "tasks": [
                 {
@@ -12447,28 +12447,68 @@
                     "name": "greenfield-fitness-app",
                     "version": "v9",
                     "metrics": {
-                        "resultScore": 0.944,
+                        "resultScore": 0.9678,
                         "outcome": 1.0,
-                        "quality": 0.84,
-                        "passedTrialCount": 1,
+                        "quality": 0.908,
+                        "passedTrialCount": 5,
                         "passedAnyTrial": true,
                         "passedAllTrials": true,
-                        "meanTokens": 4285545.0,
-                        "meanCost": 2.0,
+                        "meanTokens": 2989419.2,
+                        "meanCost": 2.1758,
                         "trialCount": 5,
-                        "keptTrialCount": 1,
+                        "keptTrialCount": 5,
                         "excludedFromTaskAverage": false
                     },
                     "trials": [
                         {
                             "trialIndex": 1,
                             "outcome": 1.0,
+                            "quality": 0.88,
+                            "cost": 2.175815785,
+                            "status": "passed",
+                            "reward": 0.958,
+                            "runId": 8709472,
+                            "tokens": 2734070
+                        },
+                        {
+                            "trialIndex": 2,
+                            "outcome": 1.0,
+                            "quality": 0.88,
+                            "cost": 2.175815785,
+                            "status": "passed",
+                            "reward": 0.958,
+                            "runId": 8709472,
+                            "tokens": 1714331
+                        },
+                        {
+                            "trialIndex": 3,
+                            "outcome": 1.0,
                             "quality": 0.84,
-                            "cost": 2.0,
+                            "cost": 2.175815785,
                             "status": "passed",
                             "reward": 0.944,
-                            "runId": 8276626,
+                            "runId": 8709472,
                             "tokens": 4285545
+                        },
+                        {
+                            "trialIndex": 4,
+                            "outcome": 1.0,
+                            "quality": 0.96,
+                            "cost": 2.175815785,
+                            "status": "passed",
+                            "reward": 0.986,
+                            "runId": 8709472,
+                            "tokens": 3669026
+                        },
+                        {
+                            "trialIndex": 5,
+                            "outcome": 1.0,
+                            "quality": 0.98,
+                            "cost": 2.175815785,
+                            "status": "passed",
+                            "reward": 0.993,
+                            "runId": 8709472,
+                            "tokens": 2544124
                         }
                     ],
                     "category": "long_horizon"
@@ -13735,7 +13775,7 @@
                 {
                     "id": "adaptive-material-cupertino",
                     "name": "adaptive-material-cupertino",
-                    "version": "v16",
+                    "version": "v15",
                     "metrics": {
                         "resultScore": 0.8495,
                         "outcome": 0.9637,
@@ -17795,7 +17835,7 @@
                 {
                     "id": "adaptive-material-cupertino",
                     "name": "adaptive-material-cupertino",
-                    "version": "v16",
+                    "version": "v15",
                     "metrics": {
                         "resultScore": 0.9065,
                         "outcome": 0.9505,
