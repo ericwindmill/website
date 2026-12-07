@@ -1,12 +1,11 @@
 ---
 title: Flutter Bench dataset
-bodyTags: interior flutterbench flutterbench-methodology flutterbench-dataset
+layout: flutterbench
+bodyTags: flutterbench-methodology flutterbench-dataset
 description: >-
   The tasks in the Flutter Bench dataset,
   including what each task asks for and what it evaluates.
 ---
-
-<FlutterBenchHeader activePage="dataset" />
 
 <StoryChapter number="01" title="About the dataset" id="about-dataset">
 

@@ -53,8 +53,8 @@ class _FlutterBenchInteractiveState extends State<FlutterBenchInteractive> {
 
   String? _selectedAgent;
   String? _selectedModel;
-  SortColumn _sortColumn = SortColumn.avgScore;
-  bool _sortAscending = false; // default Avg Score descending
+  SortColumn _sortColumn = SortColumn.passAtK;
+  bool _sortAscending = false; // default Pass@K descending
   BenchComparisonEntry? _selectedRow;
   bool _drawerOpen = false;
 

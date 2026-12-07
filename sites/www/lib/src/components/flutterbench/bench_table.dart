@@ -65,20 +65,20 @@ class BenchTable extends StatelessComponent {
                     'The value in parentheses is the reasoning effort level.',
               ),
               _buildHeader(
-                label: 'Pass^K (%)',
-                column: SortColumn.passRate,
-                isNum: true,
-                tooltip:
-                    'Percentage of tasks where every trial passed '
-                    '(Outcome = 1.0). Measures consistency.',
-              ),
-              _buildHeader(
                 label: 'Pass@K (%)',
                 column: SortColumn.passAtK,
                 isNum: true,
                 tooltip:
                     'Percentage of tasks where at least one trial passed '
                     '(Outcome = 1.0).',
+              ),
+              _buildHeader(
+                label: 'Pass^K (%)',
+                column: SortColumn.passRate,
+                isNum: true,
+                tooltip:
+                    'Percentage of tasks where every trial passed '
+                    '(Outcome = 1.0). Measures consistency.',
               ),
               _buildHeader(
                 label: 'Avg Result Score (%)',
@@ -120,19 +120,19 @@ class BenchTable extends StatelessComponent {
                     span(classes: 'model-name', [.text(entry.model)]),
                   ]),
 
-                  // Pass^K
-                  td(classes: 'num', [
-                    _buildMetricCell(
-                      entry,
-                      (m) => formatPercent(m?.passRate),
-                    ),
-                  ]),
-
                   // Pass@K
                   td(classes: 'num', [
                     _buildMetricCell(
                       entry,
                       (m) => formatPercent(m?.passAtKRate),
+                    ),
+                  ]),
+
+                  // Pass^K
+                  td(classes: 'num', [
+                    _buildMetricCell(
+                      entry,
+                      (m) => formatPercent(m?.passRate),
                     ),
                   ]),
 

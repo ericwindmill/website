@@ -5,7 +5,6 @@
 import 'dart:io';
 
 import 'package:flutter_website/src/components/flutterbench/dataset_table.dart';
-import 'package:flutter_website/src/components/flutterbench/flutterbench_header.dart';
 import 'package:flutter_website/src/components/flutterbench/methodology_cards.dart';
 import 'package:flutter_website/src/components/flutterbench/story_chapter.dart';
 import 'package:flutter_website/src/components/flutterbench/task_spectrum.dart';
@@ -25,10 +24,6 @@ void main() {
           'content/flutterbench/methodology.md',
         ).readAsStringSync();
         final components = [
-          defineComponentWithAttrs(
-            'FlutterBenchHeader',
-            FlutterBenchHeader.fromAttrs,
-          ),
           defineComponent('ChapterNav', const ChapterNav()),
           defineComponentWithChild('StoryChapter', StoryChapter.fromAttrs),
           defineComponent('TaskSpectrum', const TaskSpectrum()),

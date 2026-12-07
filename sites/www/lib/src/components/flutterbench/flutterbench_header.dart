@@ -7,35 +7,36 @@ import 'package:jaspr/jaspr.dart';
 
 import 'bench_tabbar.dart';
 
-/// Shared header component for Flutter Bench pages.
+/// Shared page header for non-hero Flutter Bench pages.
 ///
-/// Renders the page title, subtitle, and sub-navigation tabs.
-/// Used by the methodology and archive pages via `<FlutterBenchHeader />`.
+/// Rendered automatically by [FlutterBenchLayout] using the page's frontmatter
+/// (`heading` or `title`, and `subtitle` or `description`), followed by the
+/// Flutter Bench sub-navigation tabs.
 class FlutterBenchHeader extends StatelessComponent {
   const FlutterBenchHeader({
-    this.activePage = 'leaderboard',
+    required this.title,
+    required this.activePage,
+    this.subtitle,
     super.key,
   });
 
+  /// The visible `<h1>` heading for the page.
+  final String title;
+
+  /// The active sub-navigation tab identifier.
   final String activePage;
 
-  /// Creates a [FlutterBenchHeader] from markdown element attributes.
-  static FlutterBenchHeader fromAttrs(Map<String, String> attrs) =>
-      FlutterBenchHeader(activePage: attrs['activepage'] ?? 'leaderboard');
+  /// Optional subtitle rendered beneath [title].
+  final String? subtitle;
 
   @override
   Component build(BuildContext context) {
     return div(classes: 'flutterbench-page', [
       div(classes: 'container', [
-        const div(classes: 'bench-header', [
-          h1(classes: 'bench-title', [.text('Flutter Bench')]),
-          p(classes: 'bench-subtitle', [
-            // TODO(ewindmill): can this be written into the md file?
-            .text(
-              'Flutter Bench measures how effectively AI coding '
-              'agents and models build Flutter and Dart apps.',
-            ),
-          ]),
+        div(classes: 'bench-header', [
+          h1(classes: 'bench-title', [.text(title)]),
+          if (subtitle case final subtitle? when subtitle.isNotEmpty)
+            p(classes: 'bench-subtitle', [.text(subtitle)]),
         ]),
         BenchSubnav(activePage: activePage),
       ]),

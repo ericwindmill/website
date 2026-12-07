@@ -1,14 +1,11 @@
 ---
 title: Flutter Bench methodology
-bodyTags: interior flutterbench flutterbench-methodology
+layout: flutterbench
+bodyTags: flutterbench-methodology
 description: >-
   Technical methodology and evaluation specification for Flutter Bench,
   measuring AI coding agent capability across Flutter and Dart applications.
 ---
-
-<FlutterBenchHeader activePage="methodology" />
-
-<ChapterNav />
 
 <StoryChapter number="01" title="Overview and goals" id="overview-goals">
 
@@ -232,27 +229,9 @@ and struggle in another.
 We evaluate frontier models inside the CLI coding harnesses
 Flutter developers use most:
 
-<RollupMetrics>
-
-<RollupCard title="Antigravity CLI" pill="Gemini">
-
-Gemini model family
-
-</RollupCard>
-
-<RollupCard title="Claude Code" pill="Claude">
-
-Claude model family
-
-</RollupCard>
-
-<RollupCard title="Codex" pill="GPT">
-
-GPT model family
-
-</RollupCard>
-
-</RollupMetrics>
+* **Antigravity CLI** with the Gemini 4 family of models  
+* **Claude Code** with the Claude 5 family of models  
+* **Codex** with the GPT-6 family models
 
 </StoryChapter>
 
@@ -358,7 +337,7 @@ and aggregating the ratio of passing checks into a calibrated `0.0` to `1.0` sco
 
 </DimensionCard>
 
-<DimensionCard title="Human graders (ultimate authority)" icon="verified_user" category="quality" badge="Tier 3 · Authority">
+<DimensionCard title="Human graders" icon="verified_user" category="quality" badge="Tier 3 · Authority">
 
 Expert Dart and Flutter engineers author and verify golden reference solutions,
 calibrate automated graders during task audits,
@@ -369,33 +348,14 @@ when models fail.
 
 </ScoreDimensions>
 
-### Diagnostic telemetry (excluded from Result Score)
+### Diagnostic telemetry
 
 Alongside the Result Score, we collect diagnostic telemetry
 that is deliberately excluded from pass/fail scoring:
 
-<RollupMetrics>
-
-<RollupCard title="Token usage" pill="tokens">
-
-Total input and output tokens consumed per run.
-
-</RollupCard>
-
-<RollupCard title="Tool usage" pill="tools">
-
-Expected versus actual tool calls, plus failed tool invocations
-(such as invalid arguments or nonexistent commands).
-
-</RollupCard>
-
-<RollupCard title="Execution trajectories" pill="logs">
-
-Full agent step logs reviewed by engineers during root-cause audits.
-
-</RollupCard>
-
-</RollupMetrics>
+* **Token usage**: Total input and output tokens consumed per run.
+* **Tool usage**: Expected versus actual tool calls, plus failed tool invocations (such as invalid arguments or nonexistent commands).
+* **Trajectory**: Full agent step logs reviewed by engineers during root-cause audits.
 
 Keeping telemetry separate from the Result Score ensures we don't unfairly
 penalize harder tasks that legitimately require more steps,
@@ -418,9 +378,9 @@ The leaderboard aggregates task-level trials into five headline metrics:
 
 | Metric | Notation | Definition |
 | :--- | :--- | :--- |
-| **Average Score (%)** | `± SD` | Mean Result Score across all tasks (`(Outcome × 0.65) + (Quality × 0.35)`), shown with standard deviation. Default leaderboard sort. |
+| **Average Score (%)** | `± SD` | Mean Result Score across all tasks (`(Outcome × 0.65) + (Quality × 0.35)`), shown with standard deviation. |
 | **Pass^K (%)** | `pass^K` | Percentage of tasks where _every_ trial passed with a perfect Outcome score (`1.0`). Measures strict, repeatable consistency. |
-| **Pass@K Rate (%)** | `pass@K` | Percentage of tasks where _at least one_ trial passed with a perfect Outcome score (`1.0`) across K trials. Measures capability ceiling. |
+| **Pass@K Rate (%)** | `pass@K` | Percentage of tasks where _at least one_ trial passed with a perfect Outcome score (`1.0`) across K trials. Measures capability ceiling. Default leaderboard sort. |
 | **Avg Tokens** | `—` | Mean total tokens consumed per task run. |
 | **Avg Cost** | `USD` | Mean estimated API cost per benchmark run at public token rates (shown as `—` when pricing isn't available). |
 

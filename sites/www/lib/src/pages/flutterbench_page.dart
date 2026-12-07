@@ -4,6 +4,7 @@
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:jaspr_content/jaspr_content.dart';
 
 import '../components/flutterbench/bench_tabbar.dart';
 import '../components/flutterbench/flutterbench_interactive.dart';
@@ -49,19 +50,22 @@ class FlutterBenchPage extends StatelessComponent {
     );
     final snapshot = results.snapshot;
     final environment = snapshot.environment;
+    final pageData = context.page.data.page;
+    final title =
+        _nonEmpty(pageData['heading']) ??
+        _nonEmpty(pageData['title']) ??
+        'Flutter Bench';
+    final subtitle =
+        _nonEmpty(pageData['subtitle']) ?? _nonEmpty(pageData['description']);
 
     return main_(classes: 'flutterbench-page has-hero', [
       // Hero: title, subtitle, and snapshot details beside the illustration.
       section(classes: 'bench-hero', [
         div(classes: 'container bench-hero-inner', [
           div(classes: 'bench-header', [
-            const h1(classes: 'bench-title', [.text('Flutter Bench')]),
-            const p(classes: 'bench-subtitle', [
-              .text(
-                'Flutter Bench measures how effectively AI coding '
-                'agents and models build Flutter and Dart apps.',
-              ),
-            ]),
+            h1(classes: 'bench-title', [.text(title)]),
+            if (subtitle case final subtitle?)
+              p(classes: 'bench-subtitle', [.text(subtitle)]),
             p(classes: 'bench-snapshot-meta', [
               .text(
                 '${snapshot.label} results · '
@@ -103,5 +107,11 @@ class FlutterBenchPage extends StatelessComponent {
       // Static content from Markdown, such as the methodology card and legend.
       if (child case final child?) div(classes: 'container', [child]),
     ]);
+  }
+
+  static String? _nonEmpty(Object? value) {
+    if (value is! String) return null;
+    final trimmed = value.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 }

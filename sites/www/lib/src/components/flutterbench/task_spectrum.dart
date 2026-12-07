@@ -7,11 +7,11 @@ import 'package:jaspr/jaspr.dart';
 
 import '../../utils/data_utils.dart';
 
-/// Visual breakdown of the Flutter Bench launch task spectrum,
-/// contrasting targeted app modifications (`SHT-*`) against
-/// end-to-end application development (`LHT-*`).
+/// Continuous spectrum chart illustrating the range of tasks in the
+/// Flutter Bench launch suite, anchored by one focused task on the left
+/// and one open-ended greenfield app task on the right.
 ///
-/// Reads live task entries from `content/flutterbench/dataset_tasks.json`.
+/// Reads the total task count from `content/flutterbench/dataset_tasks.json`.
 /// Used from Markdown as `<TaskSpectrum />`.
 class TaskSpectrum extends StatelessComponent {
   const TaskSpectrum({super.key});
@@ -22,35 +22,22 @@ class TaskSpectrum extends StatelessComponent {
       'flutterbench.dataset_tasks',
       (json) => json,
     );
-    final tasks = [
-      for (final item
-          in (data['tasks'] as List<Object?>? ?? const [])
-              .whereType<Map<String, Object?>>())
-        (
-          id: item['id'] as String? ?? '',
-          name: item['name'] as String? ?? '',
-        ),
-    ];
-
-    final targeted = [
-      for (final task in tasks)
-        if (!task.id.startsWith('LHT-')) task,
-    ];
-    final endToEnd = [
-      for (final task in tasks)
-        if (task.id.startsWith('LHT-')) task,
-    ];
+    final tasks = (data['tasks'] as List<Object?>? ?? const [])
+        .whereType<Map<String, Object?>>()
+        .toList();
     final total = tasks.length;
     if (total == 0) return const .empty();
+
+    final remaining = total > 2 ? total - 2 : 0;
 
     return div(
       classes: 'task-spectrum-card',
       attributes: {
         'role': 'figure',
         'aria-label':
-            'Launch task spectrum: ${targeted.length} targeted app '
-            'modifications and ${endToEnd.length} end-to-end application '
-            'task across $total total tasks.',
+            'Task complexity spectrum across $total launch tasks, ranging from '
+            'focused modifications like Fix Layout Overflows to end-to-end '
+            'application development like Build a Greenfield Fitness App.',
       },
       [
         div(classes: 'spectrum-header', [
@@ -59,57 +46,40 @@ class TaskSpectrum extends StatelessComponent {
         ]),
         const div(classes: 'spectrum-axis-labels', [
           span([.text('Focused scope · Existing app')]),
-          span(classes: 'spectrum-axis-line', []),
           span([.text('Open-ended · Greenfield app')]),
         ]),
-        div(classes: 'spectrum-bar', [
-          if (targeted.isNotEmpty)
-            div(
-              classes: 'spectrum-segment targeted',
-              styles: Styles(flex: Flex(grow: targeted.length.toDouble())),
-              [
-                span(classes: 'segment-count', [.text('${targeted.length}')]),
-                const span(classes: 'segment-label', [
-                  .text('Targeted modifications'),
-                ]),
-              ],
-            ),
-          if (endToEnd.isNotEmpty)
-            div(
-              classes: 'spectrum-segment end-to-end',
-              styles: Styles(
-                // Ensure the narrower end-to-end segment remains legible.
-                flex: Flex(grow: endToEnd.length.toDouble(), basis: 8.5.rem),
-              ),
-              [
-                span(classes: 'segment-count', [.text('${endToEnd.length}')]),
-                const span(classes: 'segment-label', [.text('End-to-end')]),
-              ],
-            ),
-        ]),
-        div(classes: 'spectrum-groups', [
-          div(classes: 'spectrum-group targeted', [
-            div(classes: 'group-heading', [
-              const span(classes: 'group-dot', []),
-              span(classes: 'group-title', [
-                .text('Targeted app modifications (${targeted.length})'),
-              ]),
-            ]),
-            div(classes: 'task-chip-list', [
-              for (final task in targeted)
-                span(classes: 'task-chip', [.text(task.name)]),
+        // Continuous gradient track with two anchored endpoints and subtle
+        // intermediate nodes representing the rest of the suite.
+        const div(
+          classes: 'spectrum-track',
+          attributes: {'aria-hidden': 'true'},
+          [
+            span(classes: 'spectrum-node anchor-start', []),
+            span(classes: 'spectrum-node mid', []),
+            span(classes: 'spectrum-node mid', []),
+            span(classes: 'spectrum-node mid', []),
+            span(classes: 'spectrum-node mid', []),
+            span(classes: 'spectrum-node mid', []),
+            span(classes: 'spectrum-node anchor-end', []),
+          ],
+        ),
+        div(classes: 'spectrum-anchors', [
+          const div(classes: 'spectrum-anchor start', [
+            span(classes: 'anchor-pill', [.text('Fix Layout Overflows')]),
+            p(classes: 'anchor-caption', [
+              .text('Targeted fix inside an existing codebase'),
             ]),
           ]),
-          div(classes: 'spectrum-group end-to-end', [
-            div(classes: 'group-heading', [
-              const span(classes: 'group-dot', []),
-              span(classes: 'group-title', [
-                .text('End-to-end app development (${endToEnd.length})'),
-              ]),
+          if (remaining > 0)
+            const div(classes: 'spectrum-middle-note', [
+              .text('<-- other tasks across the spectrum -->'),
             ]),
-            div(classes: 'task-chip-list', [
-              for (final task in endToEnd)
-                span(classes: 'task-chip', [.text(task.name)]),
+          const div(classes: 'spectrum-anchor end', [
+            span(classes: 'anchor-pill', [
+              .text('Build a greenfield fitness app'),
+            ]),
+            p(classes: 'anchor-caption', [
+              .text('End-to-end app built from a product spec'),
             ]),
           ]),
         ]),
